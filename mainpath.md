@@ -266,6 +266,131 @@ Frequency distribution of cluster values:
 
 ```
  102500 is the number of works in `CiteB.net` (saved). 
+```
+Number of vertices (n): 102500
+----------------------------------------------------------
+                                       Arcs          Edges
+----------------------------------------------------------
+Total number of lines                596379              0
+----------------------------------------------------------
+Number of loops                           0              0
+Number of multiple lines                  0              0
+----------------------------------------------------------
+
+Density1 [loops allowed]    = 0.00005676
+Density2 [no loops allowed] = 0.00005676
+Average Degree = 11.63666341
+```
+
+## Search Path Count 
+### Strong components 
+```
+Dimension: 102500
+The lowest value:   0
+The highest value: 23
+
+Frequency distribution of cluster values:
+
+   Cluster      Freq     Freq%   CumFreq  CumFreq% Representative
+ ----------------------------------------------------------------
+         0    102449   99.9502    102449   99.9502 ADAMS_K(2004)8:475
+         1         6    0.0059    102455   99.9561 BATAT_W(2021)32:87
+         2         3    0.0029    102458   99.9590 BERDAHL_J(2018)74:422
+         3         2    0.0020    102460   99.9610 CHENG_C(2009)65:51
+         4         2    0.0020    102462   99.9629 MCLEAN_K(2010)20:166
+         5         2    0.0020    102464   99.9649 HAKANEN_J(2008)22:224
+         6         2    0.0020    102466   99.9668 SANDERSO_T(2010)62:640
+         7         2    0.0020    102468   99.9688 KELLOWAY_E(2010)24:260
+         8         2    0.0020    102470   99.9707 UMBERSON_D(2020)82:404
+         9         2    0.0020    102472   99.9727 RAVENS-S_U(2008)17:10
+        10         2    0.0020    102474   99.9746 JEBELLI_H(2019)145:0001729
+        11         2    0.0020    102476   99.9766 SCHAUFEL_W(2020)17:ijerph17249495
+        12         2    0.0020    102478   99.9785 CRABTREE_J(2010)66:553
+        13         2    0.0020    102480   99.9805 SHACKLET_R(2019)229:10
+        14         2    0.0020    102482   99.9824 FIORILLO_A(2020)63:89
+        15         2    0.0020    102484   99.9844 SINGH_C(2020)186:12328
+        16         2    0.0020    102486   99.9863 DUFFEE_J(2016)137:2016-0339
+        17         2    0.0020    102488   99.9883 BRYCE_R(2016)21:258
+        18         2    0.0020    102490   99.9902 MICHAUD_D(2016)139:1443
+        19         2    0.0020    102492   99.9922 O'NEILL_B(2012)34:S339
+        20         2    0.0020    102494   99.9941 MELIS_R(2008)63:283
+        21         2    0.0020    102496   99.9961 LAPILLON_A(2013)162:S7
+        22         2    0.0020    102498   99.9980 JOSEPH_S(2010)30:830
+        23         2    0.0020    102500  100.0000 KAHNEMAN_D(2004)306:1776
+ ----------------------------------------------------------------
+       Sum    102500  100.0000
+```
+![image](https://github.com/user-attachments/assets/c545e898-f66b-4a4d-9557-445a4c042ebd)
+
+Also save the file as `CiteB_SC.net` to get the descriptions of the papers. But generally, it is seen that the majority of cases of mutual citing is because of being published in the same issue.     
+
+### SPC network 
+We go back to `CiteB.net` and use the `Preprint transformation` function. Now we have 51 more nodes in the network. 
+```
+10. Preprint Transformation of N8 (102551)
+==============================================================================
+Number of vertices (n): 102551
+----------------------------------------------------------
+                                       Arcs          Edges
+----------------------------------------------------------
+Total number of lines                596444              0
+----------------------------------------------------------
+Number of loops                           0              0
+Number of multiple lines                  0              0
+----------------------------------------------------------
+
+Density1 [loops allowed]    = 0.00005671
+Density2 [no loops allowed] = 0.00005671
+Average Degree = 11.63214401
+```
+Then we do the following
+```
+Network - Acyclic network - Create weighted network + Vector - Traversal weights - Search path count (SPC)
+```
+We get a network `11. Citation weights SPC [flow] of N10 (102551)` with the following line weights: 
+```
+11. Citation weights SPC [flow] of N10 (102551)
+==============================================================================
+Lowest value of line:               0.00000000
+Highest value of line:              0.28417724
+
+         Line Values                                   Frequency       Freq%      CumFreq  CumFreq%
+---------------------------------------------------------------------------------------------------
+ (                       ...                0.0000]            0      0.0000            0    0.0000
+ (                0.0000 ...                0.0316]       596319     99.9790       596319   99.9790
+ (                0.0316 ...                0.0632]           76      0.0127       596395   99.9918
+ (                0.0632 ...                0.0947]           20      0.0034       596415   99.9951
+ (                0.0947 ...                0.1263]           14      0.0023       596429   99.9975
+ (                0.1263 ...                0.1579]            8      0.0013       596437   99.9988
+ (                0.1579 ...                0.1895]            4      0.0007       596441   99.9995
+ (                0.1895 ...                0.2210]            1      0.0002       596442   99.9997
+ (                0.2210 ...                0.2526]            1      0.0002       596443   99.9998
+ (                0.2526 ...                0.2842]            1      0.0002       596444  100.0000
+---------------------------------------------------------------------------------------------------
+  Total                                                   596444    100.0000
+```
+Now we search for the Main Path: 
+```
+Network - Acyclic network - Create (Sub)Network - Main paths - Global search - Standard 
+```
+We get a network of 54 nodes. 
+![image](https://github.com/user-attachments/assets/8d30ad8e-57bc-4dbd-8202-19f5cc7e92b8)
+
+Now lets try with Key Routes: 
+```
+Network - Acyclic network - Create (Sub)Network - Main paths - Global search - Key-Route [1-100]  
+```
+We get a network of 139 nodes.     
+![image](https://github.com/user-attachments/assets/02ba9aaf-632f-47c7-b4e7-f2eca9ec34a9)
+
+SPC, Main path and Key-Routes are saved as files. We need to extract the description to them from the file `titles`.
+
+
+ 
+ 
+
+
+
 
 
 
