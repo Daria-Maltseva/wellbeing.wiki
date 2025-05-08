@@ -390,14 +390,6 @@ wdir <- "C:/Users/d_mal/YandexDisk-dmaltseva@hse.ru/ANR-Lab НИРы и Прое
 setwd(wdir)
 wdir
 
-list.files(path = ".", pattern = NULL, all.files = FALSE,
-           full.names = FALSE, recursive = FALSE,
-           ignore.case = FALSE, include.dirs = FALSE, no.. = FALSE)
-
-list.files(path = ".", pattern = NULL, all.files = FALSE,
-           full.names = FALSE, recursive = FALSE,
-           ignore.case = FALSE, include.dirs = FALSE, no.. = FALSE)
-
 description <- function(netFile,csvFile,T){
   f <- function(L){
     s <- unlist(strsplit(L,"[[:space:]]+"))
@@ -432,6 +424,7 @@ description <- function(netFile,csvFile,T){
   write.csv2(D,file=csvFile,fileEncoding="UTF-8",row.names=FALSE,quote=FALSE)
   return(D)
 }
+
 T <- read.csv('titles.csv',sep=";",colClasses="character")
 T$code <- 1
 d <- description(netFile = 'MainPath.net', csvFile = 'titles_MainPath.csv', T = T)
