@@ -375,6 +375,7 @@ Network - Acyclic network - Create (Sub)Network - Main paths - Global search - S
 ```
 We get a network of 54 nodes. 
 ![image](https://github.com/user-attachments/assets/8d30ad8e-57bc-4dbd-8202-19f5cc7e92b8)
+Visualization through `LAYERS2.mcr`. 
 
 Now lets try with Key Routes: 
 ```
